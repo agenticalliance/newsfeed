@@ -4,6 +4,10 @@
 set -e
 cd "$(dirname "$0")"
 remote=$(git remote get-url origin)
+# Use the GitHub CLI login, if there is one, so the repository search is not rate limited.
+if [ -z "$GITHUB_TOKEN" ] && command -v gh >/dev/null 2>&1; then
+  GITHUB_TOKEN=$(gh auth token 2>/dev/null) && export GITHUB_TOKEN
+fi
 python3 collect.py
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
