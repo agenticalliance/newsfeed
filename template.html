@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Newsfeed - AI headlines by topic</title>
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agentic Newsfeed">
+<meta property="og:description" content="The day's AI headlines by topic: agents, coding, models, research, safety and policy, from the sources worth reading.">
+<meta property="og:url" content="https://agenticalliance.github.io/newsfeed/">
+<meta property="og:image" content="https://agenticalliance.github.io/newsfeed/newsfeed-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agentic Newsfeed: the day's AI headlines, by topic">
+<meta property="og:site_name" content="Agentic Alliance">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agentic Newsfeed">
+<meta name="twitter:description" content="The day's AI headlines by topic: agents, coding, models, research, safety and policy, from the sources worth reading.">
+<meta name="twitter:image" content="https://agenticalliance.github.io/newsfeed/newsfeed-card.jpg">
+
+<!-- General Meta -->
+<meta name="description" content="The day's AI headlines by topic: agents, coding, models, research, safety and policy, from the sources worth reading.">
+<meta name="theme-color" content="#0e7490">
+<link rel="canonical" href="https://agenticalliance.github.io/newsfeed/">
+<link rel="icon" href="logo.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #ffffff; --panel: #f5f7f9; --text: #1a1f24; --muted: #667085; --link: #0b4fb3;
+          --visited: #5b3e9c; --accent: #0e7490; --border: #e1e5ea; --score: #b45309; }
+  body { font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:visited { color: var(--visited); }
+  .top { border-bottom: 3px solid var(--accent); background: var(--panel); }
+  .top .in { max-width: 1280px; margin: 0 auto; padding: .75rem 1rem; display: flex; flex-wrap: wrap;
+             gap: .75rem 1.25rem; align-items: center; }
+  h1 { font-size: 1.25rem; color: var(--accent); letter-spacing: -.01em; }
+  .sub { color: var(--muted); font-size: .8125rem; }
+  .spacer { flex: 1; }
+  .site { display: flex; gap: 1rem; font-size: .8125rem; }
+  .site a, .site a:visited { color: var(--muted); }
+  .tabs { display: flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--bg); }
+  button { font: inherit; color: var(--text); background: var(--bg); border: 0; padding: .3rem .8rem; cursor: pointer; }
+  .tabs button + button { border-left: 1px solid var(--border); }
+  button.on { background: var(--accent); color: #fff; font-weight: 600; }
+  input, select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border);
+          border-radius: 6px; padding: .3rem .6rem; }
+  input { width: 14rem; }
+  .page { max-width: 1280px; margin: 0 auto; padding: 1rem; display: grid;
+          grid-template-columns: 190px minmax(0, 1fr) 330px; gap: 1.5rem; align-items: start; }
+  nav { position: sticky; top: 1rem; }
+  nav button { display: flex; justify-content: space-between; width: 100%; text-align: left; border-radius: 6px;
+               padding: .35rem .6rem; }
+  nav button:hover { background: var(--panel); }
+  nav button.on:hover { background: var(--accent); }
+  nav .n { color: var(--muted); font-size: .75rem; }
+  nav button.on .n { color: #fff; }
+  h2 { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+       border-bottom: 1px solid var(--border); padding-bottom: .3rem; margin: 0 0 .4rem; }
+  h3 { font-size: .8125rem; color: var(--accent); margin: 1rem 0 .25rem; }
+  .row { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); gap: .5rem; padding: .22rem 0;
+         border-bottom: 1px solid #f0f2f4; }
+  .t { color: var(--muted); font-size: .75rem; padding-top: .1rem; font-variant-numeric: tabular-nums; }
+  .src { color: var(--muted); font-size: .75rem; white-space: nowrap; }
+  .src a { color: var(--muted); text-decoration: underline; }
+  .score { color: var(--score); font-weight: 600; }
+  .dupes { margin: .15rem 0 .2rem .75rem; padding-left: .6rem; border-left: 2px solid var(--border); font-size: .8125rem; }
+  .linkish { padding: 0; color: var(--accent); font-size: .75rem; }
+  .linkish:hover { text-decoration: underline; }
+  .more { margin-top: .75rem; border: 1px solid var(--border); border-radius: 6px; }
+  aside section { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: .75rem; margin-bottom: 1rem; }
+  aside .row { grid-template-columns: 1.4rem minmax(0, 1fr); border-bottom-color: var(--border); }
+  aside .t { font-weight: 600; }
+  .pick .note { color: var(--text); font-size: .8125rem; }
+  .empty { color: var(--muted); padding: 1.5rem 0; }
+  details { max-width: 1280px; margin: 1rem auto 3rem; padding: 0 1rem; color: var(--muted); font-size: .8125rem; }
+  summary { cursor: pointer; }
+  table { border-collapse: collapse; margin-top: .5rem; width: 100%; }
+  td, th { text-align: left; padding: .2rem .5rem; border-bottom: 1px solid var(--border); }
+  .bad { color: #b42318; }
+  @media (max-width: 1000px) { .page { grid-template-columns: 1fr; } nav { position: static; display: flex; flex-wrap: wrap; gap: .25rem; }
+    nav button { width: auto; gap: .4rem; border: 1px solid var(--border); } nav h2 { display: none; } }
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div><h1>Agentic Newsfeed <span style="font-size:.6875rem;font-weight:600;color:var(--muted);border:1px solid var(--border);border-radius:9999px;padding:.1rem .5rem;vertical-align:middle">experimental</span></h1><div class="sub" id="sub"></div></div>
+  <div class="site"><a href="https://agenticalliance.com/">Home</a><a href="https://agenticalliance.com/news.html">Trending</a><a href="https://github.com/agenticalliance/agenticalliance.com/wiki/Newsfeeds">Sources</a><a href="https://github.com/agenticalliance/newsfeed">Code</a></div>
+  <span class="spacer"></span>
+  <div class="tabs" id="ranges"></div>
+  <select id="kind" title="Kind of source"></select>
+  <input id="q" type="search" placeholder="Filter headlines">
+</div></div>
+<div class="page">
+  <nav id="nav"></nav>
+  <main id="main"></main>
+  <aside id="side"></aside>
+</div>
+<details id="health"><summary>Source health</summary></details>
+<script>
+const DATA = /*DATA*/null;
+const ITEMS = DATA ? DATA.items : [];
+const RANGES = [["day", "Today", 1], ["week", "This week", 7], ["month", "This month", 31]];
+const KINDS = ["Writers", "Labs", "Releases", "Papers", "Community", "Press", "Podcasts", "Policy"];
+const WEIGHT = { "Hugging Face Daily Papers": 5 };
+const PAGE = 150;
+const STOP = new Set("the and for with from that this are was its you your not but how what why has have can will into over new more than about after says say".split(" "));
+const state = { range: "day", topic: "All", kind: "", text: "", limit: PAGE, open: new Set() };
+
+const el = (tag, props = {}, kids = []) => {
+  const n = Object.assign(document.createElement(tag), props);
+  for (const k of [].concat(kids)) if (k != null) n.append(k);
+  return n;
+};
+const link = (i, text) => el("a", { href: i.url, target: "_blank", rel: "noopener", textContent: text || i.title });
+const rank = i => (i.score || 0) * (WEIGHT[i.source] || 1);
+const words = i => i._w || (i._w = new Set(i.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" ")
+  .filter(w => w.length > 2 && !STOP.has(w))));
+
+function inRange() {
+  const since = Date.now() - RANGES.find(r => r[0] === state.range)[2] * 864e5;
+  const text = state.text.toLowerCase();
+  return ITEMS.filter(i => new Date(i.published) >= since
+    && (!state.kind || i.category === state.kind)
+    && (!text || (i.title + " " + i.source).toLowerCase().includes(text)));
+}
+
+// Fold near-identical headlines (same story from several sources) into one line.
+function cluster(list) {
+  const heads = [];
+  for (const i of list) {
+    const w = words(i), t = new Date(i.published);
+    const head = heads.find(h => {
+      if (Math.abs(new Date(h.item.published) - t) > 3 * 864e5) return false;
+      let shared = 0;
+      for (const x of w) if (h.w.has(x)) shared++;
+      return shared >= 3 && shared / (w.size + h.w.size - shared) >= 0.5;
+    });
+    if (head) head.rest.push(i); else heads.push({ item: i, w, rest: [] });
+  }
+  return heads;
+}
+
+function row(c) {
+  const i = c.item, d = new Date(i.published);
+  const src = el("span", { className: "src" }, [" " + i.source]);
+  if (i.score) src.append(" · ", el("span", { className: "score", textContent: i.score.toLocaleString() }));
+  if (i.discussion) src.append(" · ", el("a", { href: i.discussion, target: "_blank", rel: "noopener", textContent: "discussion" }));
+  const body = el("div", {}, [link(i), src]);
+  if (c.rest.length) {
+    const open = state.open.has(i.id);
+    body.append(" ", el("button", { className: "linkish", textContent: open ? "hide" : `+${c.rest.length} more`,
+      onclick: () => { open ? state.open.delete(i.id) : state.open.add(i.id); drawMain(); } }));
+    if (open) body.append(el("div", { className: "dupes" }, c.rest.map(r =>
+      el("div", {}, [link(r), el("span", { className: "src", textContent: " " + r.source })]))));
+  }
+  return el("div", { className: "row" }, [
+    el("div", { className: "t", title: d.toLocaleString(), textContent: d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }) }), body]);
+}
+
+function drawNav(base) {
+  const count = t => t === "All" ? base.length : base.filter(i => i.topics.includes(t)).length;
+  const topics = ["All", ...(DATA ? DATA.topics : [])].filter(t => t === "All" || t === state.topic || count(t));
+  document.getElementById("nav").replaceChildren(el("h2", { textContent: "Topics" }), ...topics.map(t =>
+    el("button", { className: state.topic === t ? "on" : "", onclick: () => { state.topic = t; state.limit = PAGE; draw(); } },
+      [el("span", { textContent: t }), el("span", { className: "n", textContent: count(t) })])));
+}
+
+function drawMain() {
+  const base = inRange();
+  const shown = state.topic === "All" ? base : base.filter(i => i.topics.includes(state.topic));
+  const groups = cluster(shown);
+  const main = document.getElementById("main");
+  const label = RANGES.find(r => r[0] === state.range)[1].toLowerCase();
+  const out = [el("h2", { textContent: `Latest · ${state.topic} · ${label} · ${shown.length} headlines` })];
+  if (!groups.length) out.push(el("p", { className: "empty", textContent: "Nothing here for this range." }));
+  let day = "";
+  for (const c of groups.slice(0, state.limit)) {
+    const d = new Date(c.item.published).toLocaleDateString([], { weekday: "long", day: "numeric", month: "long" });
+    if (d !== day) { day = d; out.push(el("h3", { textContent: d })); }
+    out.push(row(c));
+  }
+  if (groups.length > state.limit) out.push(el("button", { className: "more",
+    textContent: `Show more (${groups.length - state.limit} left)`, onclick: () => { state.limit += PAGE; drawMain(); } }));
+  main.replaceChildren(...out);
+  return { base, shown };
+}
+
+function drawSide(shown) {
+  const side = document.getElementById("side");
+  const out = [];
+  const byUrl = new Map(ITEMS.map(i => [i.url, i]));
+  const picks = (DATA ? DATA.picks : []).filter(p => p.url);
+  if (picks.length) out.push(el("section", {}, [el("h2", { textContent: "Alliance picks" }), ...picks.map(p => {
+    const i = byUrl.get(p.url) || { url: p.url, title: p.title || p.url };
+    return el("div", { className: "pick", style: "padding:.3rem 0" }, [link(i), p.note ? el("div", { className: "note", textContent: p.note }) : null]);
+  })]));
+  const top = cluster(shown.filter(i => i.score).sort((a, b) => rank(b) - rank(a))).slice(0, 20);
+  out.push(el("section", {}, [el("h2", { textContent: "Top · by points, stars or upvotes" }),
+    ...(top.length ? top.map((c, n) => el("div", { className: "row" }, [el("div", { className: "t", textContent: n + 1 }),
+      el("div", {}, [link(c.item), el("span", { className: "src" }, [" " + c.item.source + " · ",
+        el("span", { className: "score", textContent: c.item.score.toLocaleString() })])])]))
+      : [el("p", { className: "empty", textContent: "No scored items in this view." })])]));
+  side.replaceChildren(...out);
+}
+
+function draw() {
+  document.getElementById("ranges").replaceChildren(...RANGES.map(([key, label]) =>
+    el("button", { textContent: label, className: state.range === key ? "on" : "",
+      onclick: () => { state.range = key; state.limit = PAGE; draw(); } })));
+  const { base, shown } = drawMain();
+  drawNav(base);
+  drawSide(shown);
+  const run = DATA && DATA.status.run;
+  document.getElementById("sub").textContent =
+    `Headlines and links only · last collected ${run ? new Date(run).toLocaleString() : "never"}`;
+}
+
+function drawHealth() {
+  const feeds = DATA ? DATA.status.feeds : [];
+  const bad = feeds.filter(f => !f.ok).length;
+  const box = document.getElementById("health");
+  box.querySelector("summary").textContent = `Source health: ${feeds.length - bad} of ${feeds.length} feeds answered on the last run`;
+  box.append(el("table", {}, [el("tr", {}, ["Source", "Kind", "Last run", "Newest item", "New"].map(t => el("th", { textContent: t }))),
+    ...[...feeds].sort((a, b) => a.ok - b.ok || a.category.localeCompare(b.category)).map(f =>
+      el("tr", { className: f.ok ? "" : "bad" }, [f.source, f.category, f.ok ? "ok" : f.error, f.newest || "", String(f.new)]
+        .map(t => el("td", { textContent: t }))))]));
+}
+
+const kind = document.getElementById("kind");
+kind.append(el("option", { value: "", textContent: "All kinds of source" }), ...KINDS.map(k => el("option", { value: k, textContent: k })));
+kind.onchange = () => { state.kind = kind.value; state.limit = PAGE; draw(); };
+document.getElementById("q").oninput = e => { state.text = e.target.value; state.limit = PAGE; draw(); };
+draw(); drawHealth();
+</script>
+</body>
+</html>

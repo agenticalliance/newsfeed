@@ -1,0 +1,4 @@
+# Collected headlines and the generated page stay out of the repository so it does not grow.
+data/
+index.html
+__pycache__/
