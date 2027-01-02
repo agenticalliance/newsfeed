@@ -126,6 +126,14 @@ You need push access to this repository.
 
 This collects new headlines, rebuilds the page and replaces the `gh-pages` branch with a single fresh commit containing the page and the two images. GitHub Pages serves that branch at the live address within a minute or so.
 
+If the run finds no new headlines, nothing is published. Use `./publish.sh --force` to publish anyway, for example after changing the template.
+
+The live page is currently kept up to date by an hourly cron job on a maintainer's machine:
+
+```
+7 * * * * /path/to/newsfeed/publish.sh >> /path/to/newsfeed/cron.log 2>&1
+```
+
 The live page is only updated when someone runs this. There is no schedule yet (see below).
 
 ### Keeping the repository small
@@ -161,6 +169,6 @@ Good places to start, roughly in order of usefulness:
 ## Ground rules
 
 - **Headlines and links only.** Do not store or show article text, summaries copied from publishers, or images from their sites.
-- **Be a polite reader of feeds.** Keep the descriptive user agent, do not collect more often than every hour or so, and respect a site's terms. arXiv asks for at most one request every three seconds.
+- **Be a polite reader of feeds.** Keep the descriptive user agent, do not collect more often than once an hour, and respect a site's terms. arXiv asks for at most one request every three seconds.
 - **No keys or tokens in the repository.** The collector needs none. It uses a `GITHUB_TOKEN` from the environment, if present, only to raise GitHub's search limit.
 - **No tracking.** The page loads no analytics and no third-party scripts.

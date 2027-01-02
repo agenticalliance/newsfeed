@@ -8,7 +8,12 @@ remote=$(git remote get-url origin)
 if [ -z "$GITHUB_TOKEN" ] && command -v gh >/dev/null 2>&1; then
   GITHUB_TOKEN=$(gh auth token 2>/dev/null) && export GITHUB_TOKEN
 fi
-python3 collect.py
+# Pass --force to publish even when the run found nothing new.
+out=$(python3 collect.py)
+echo "$out"
+case "$out" in
+  *": 0 new items"*) [ "$1" = "--force" ] || { echo "Nothing new, not publishing."; exit 0; } ;;
+esac
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp index.html assets/newsfeed-card.jpg assets/logo.png "$tmp"/

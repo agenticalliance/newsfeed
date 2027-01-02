@@ -80,6 +80,6 @@
     {"name": "Transformer", "category": "Policy", "url": "https://www.transformernews.ai/feed"},
     {"name": "ChinAI", "category": "Policy", "url": "https://chinai.substack.com/feed"},
     {"name": "Hyperdimensional", "category": "Policy", "url": "https://www.hyperdimensional.co/feed"},
-    {"name": "AI Incident Database", "category": "Policy", "url": "https://incidentdatabase.ai/rss.xml"}
+    {"name": "AI Incident Database", "category": "Policy", "url": "https://incidentdatabase.ai/rss.xml", "max": 5}
   ]
 }
