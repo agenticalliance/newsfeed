@@ -23,4 +23,4 @@ git init -q -b gh-pages
 git add -A
 git commit -q -m "Publish newsfeed $(date -u +%Y-%m-%dT%H:%MZ)"
 git push -q -f "$remote" gh-pages
-echo "Published: https://agenticalliance.github.io/newsfeed/"
+echo "Published: https://agenticalliance.com/newsfeed/"

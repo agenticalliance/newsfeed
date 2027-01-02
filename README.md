@@ -2,7 +2,7 @@
 
 An experimental page of AI headlines by topic, run by the [Agentic Alliance](https://agenticalliance.com/) community.
 
-**Live page:** https://agenticalliance.github.io/newsfeed/
+**Live page:** https://agenticalliance.com/newsfeed/
 
 One line per headline, newest first, with topic pages (Agents, Coding, Models, Research, Safety & security, Policy and more), a Today / This week / This month switch and a Top list. It stores and shows **headlines and links only**; every link goes to the publisher.
 
@@ -88,7 +88,7 @@ Any GitHub project has a release feed at `https://github.com/OWNER/REPO/releases
 
 After editing, run `python3 collect.py` and check the "Source health" table at the bottom of the page: the new source should show "ok" and a recent "Newest item" date. To remove a source, delete its line.
 
-Choosing sources: the Alliance's [Newsfeeds survey](https://github.com/agenticalliance/agenticalliance.com/wiki/Newsfeeds) ranks sources by audience and by signal and lists their feed addresses. Prefer sources with original reporting or analysis over ones that repackage other people's headlines.
+Choosing sources: the Alliance's [Newsfeeds survey](https://github.com/agenticalliance/agenticalliance.github.io/wiki/Newsfeeds) ranks sources by audience and by signal and lists their feed addresses. Prefer sources with original reporting or analysis over ones that repackage other people's headlines.
 
 ## Change the topics
 
@@ -156,8 +156,7 @@ Good places to start, roughly in order of usefulness:
 5. **Release noise.** Per-package version bumps and odd tags get through the pre-release filter.
 6. **The Top list.** Only Hacker News, GitHub and Hugging Face items carry a score, so on a quiet day Top mirrors Hacker News.
 7. **Sources.** Some return nothing for weeks; check "Source health" and prune or replace them. Non-English sources are not covered.
-8. **A custom address.** The page lives at `agenticalliance.github.io/newsfeed/`. Serving it under `agenticalliance.com` needs a change to how the organisation's GitHub Pages site is set up.
-9. **Weekly and monthly summaries.** The longer aim is a curated "this week in AI" with the Alliance's own commentary and infographics on top of these headlines.
+8. **Weekly and monthly summaries.** The longer aim is a curated "this week in AI" with the Alliance's own commentary and infographics on top of these headlines.
 
 ## How to contribute
 
